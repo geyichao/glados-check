@@ -29,8 +29,9 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install "requests==2.32.3" --no-cache-dir
-
+        run: |
+            pip install "requests==2.32.3" --no-cache-dir
+            pip install curl_cffi
       - name: Run checkin
         run: python checkin.py
         env:
